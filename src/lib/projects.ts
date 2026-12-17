@@ -322,12 +322,52 @@ export const PROJECTS: Project[] = [
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
-export const OTHER_WORK = [
-  { name: "Dolfs Shipping", note: "Website redesign for a marine services company, for a client", href: "https://dolfsshipping.com" },
-  { name: "@timonics/rate-limit", note: "Rate limiting for NestJS and Express, published on npm", href: "https://www.npmjs.com/package/@timonics/rate-limit" },
-  { name: "WideAngle", note: "Server-rendered publication on Next.js, reading from Calliope", href: "https://github.com/Timonics/wideangle" },
-  { name: "TAJ Kulture", note: "E-commerce backend for a streetwear brand", href: "https://github.com/Timonics/taj-kulture" },
-  { name: "ChatBin", note: "Encrypted secrets that delete themselves", href: "https://github.com/Timonics/chat-bin" },
-  { name: "Whispr", note: "Real-time messaging app", href: "https://github.com/Timonics/Whispr" },
-  { name: "ThriftEase", note: "Marketplace for second-hand fashion", href: "https://github.com/Timonics/Thrift-Ease" },
-] as const;
+export interface Link {
+  name: string;
+  note: string;
+  href: string;
+}
+
+export interface Group {
+  id: "timonics" | "client" | "earlier";
+  title: string;
+  intro: string;
+  slugs: DiagramId[];
+  links: Link[];
+}
+
+export const GROUPS: Group[] = [
+  {
+    id: "timonics",
+    title: "Timonics",
+    intro:
+      "My own platform: services that share one identity system and two packages I publish on npm. Each one stays small and does one job.",
+    slugs: ["cerberus", "charon", "calliope", "editorial-quality"],
+    links: [
+      { name: "WideAngle", note: "Server-rendered publication on Next.js that reads from Calliope", href: "https://github.com/Timonics/wideangle" },
+      { name: "@timonics/auth-guard", note: "Token and scope checks for NestJS, used by Calliope and Editorial Quality", href: "https://www.npmjs.com/package/@timonics/auth-guard" },
+      { name: "@timonics/rate-limit", note: "Five rate-limiting algorithms over Redis or memory", href: "https://www.npmjs.com/package/@timonics/rate-limit" },
+    ],
+  },
+  {
+    id: "client",
+    title: "Client work",
+    intro: "Built for clients, mostly as a freelance frontend developer.",
+    slugs: ["lifedata", "verifyhub"],
+    links: [
+      { name: "Dolfs Shipping", note: "Website redesign for a marine services company", href: "https://dolfsshipping.com" },
+    ],
+  },
+  {
+    id: "earlier",
+    title: "Earlier projects",
+    intro: "Where I learned most of what Timonics is built on.",
+    slugs: ["velto"],
+    links: [
+      { name: "TAJ Kulture", note: "E-commerce backend for a streetwear brand", href: "https://github.com/Timonics/taj-kulture" },
+      { name: "ChatBin", note: "Encrypted secrets that delete themselves", href: "https://github.com/Timonics/chat-bin" },
+      { name: "Whispr", note: "Real-time messaging app", href: "https://github.com/Timonics/Whispr" },
+      { name: "ThriftEase", note: "Marketplace for second-hand fashion", href: "https://github.com/Timonics/Thrift-Ease" },
+    ],
+  },
+];

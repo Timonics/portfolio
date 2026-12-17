@@ -9,13 +9,21 @@ interface BoxProps {
   label: string;
   sub?: string;
   hot?: boolean;
+  dashed?: boolean;
 }
 
-function Box({ x, y, w, h = 44, label, sub, hot }: BoxProps) {
+function Box({ x, y, w, h = 44, label, sub, hot, dashed }: BoxProps) {
   const mid = y + h / 2 + 5;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} className={hot ? "hot" : "box"} />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        className={hot ? "hot" : "box"}
+        strokeDasharray={dashed ? "5 5" : undefined}
+      />
       <text x={x + 12} y={sub ? mid - 9 : mid} className={hot ? "ink" : undefined}>
         {label}
       </text>
@@ -206,6 +214,34 @@ export function Diagram({
       className={`diagram h-auto w-full ${className}`}
     >
       {DRAWINGS[id]}
+    </svg>
+  );
+}
+
+/** How the Timonics services connect. */
+export function SystemMap() {
+  return (
+    <svg
+      viewBox="0 0 400 344"
+      role="img"
+      aria-label="Cerberus issues tokens that Editorial Quality and Calliope check with auth-guard. Editorial Quality writes drafts into Calliope, and WideAngle publishes from Calliope. Charon, the payments service, is not connected yet."
+      className="diagram h-auto w-full"
+    >
+      <Wire d="M170 64 V96 H97 V140" />
+      <Wire d="M230 64 V96 H303 V140" delay={0.8} />
+      <Wire d="M190 168 H210" delay={1.6} />
+      <Wire d="M303 196 V272" delay={2.4} />
+      <text x="200" y="116" textAnchor="middle" className="sub">
+        tokens, checked by
+      </text>
+      <text x="200" y="132" textAnchor="middle" className="sub">
+        auth-guard
+      </text>
+      <Box x={120} y={8} w={160} h={56} label="Cerberus" sub="identity" hot />
+      <Box x={4} y={140} w={186} h={56} label="Editorial Quality" sub="writes drafts" />
+      <Box x={210} y={140} w={186} h={56} label="Calliope" sub="stores content" />
+      <Box x={4} y={272} w={186} h={56} label="Charon" sub="payments, joins next" dashed />
+      <Box x={210} y={272} w={186} h={56} label="WideAngle" sub="publishes it" />
     </svg>
   );
 }

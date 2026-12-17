@@ -61,15 +61,15 @@ export default function Home() {
 
       <section className="wrap pt-20 lg:pt-32">
         <h2 className="max-w-[46rem] pb-12 text-2xl leading-snug font-medium sm:text-3xl lg:pb-20">
-          Cerberus signs people in. Calliope stores the writing, and Editorial Quality drafts it.
-          Charon keeps track of the money.
+          <span className="text-danfo">Timonics</span> is my own platform. Cerberus signs people in,
+          Calliope stores the writing and Editorial Quality drafts it. Charon will handle the money.
         </h2>
         {PROJECTS.slice(0, 4).map((project) => (
           <ProjectRow key={project.slug} project={project} />
         ))}
         <div className="border-t border-line py-12">
-          <Link href="/projects" className="action-quiet text-xl">
-            See client and product work too
+          <Link href="/projects#timonics" className="action-quiet text-xl">
+            See how Timonics fits together, and my client work
           </Link>
         </div>
       </section>
