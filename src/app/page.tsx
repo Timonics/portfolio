@@ -27,8 +27,8 @@ export default function Home() {
           </h1>
           <div>
             <p className="max-w-[36rem] text-xl leading-snug font-medium text-balance sm:text-2xl">
-              I build the parts of software that can’t be wrong: who gets in, where the money went,
-              and who owns the data.
+              I started out breaking other people’s software as a tester. Now I build backends that are
+              hard to break: sign-in, payments and the data underneath, in NestJS and TypeScript.
             </p>
             <p className="mt-3 text-dim">{SITE.role}. Lagos, Nigeria, and open to remote.</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
