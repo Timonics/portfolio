@@ -323,6 +323,8 @@ export const PROJECTS: Project[] = [
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
 export const OTHER_WORK = [
+  { name: "Dolfs Shipping", note: "Website redesign for a marine services company, for a client", href: "https://dolfsshipping.com" },
+  { name: "@timonics/rate-limit", note: "Rate limiting for NestJS and Express, published on npm", href: "https://www.npmjs.com/package/@timonics/rate-limit" },
   { name: "WideAngle", note: "Server-rendered publication on Next.js, reading from Calliope", href: "https://github.com/Timonics/wideangle" },
   { name: "TAJ Kulture", note: "E-commerce backend for a streetwear brand", href: "https://github.com/Timonics/taj-kulture" },
   { name: "ChatBin", note: "Encrypted secrets that delete themselves", href: "https://github.com/Timonics/chat-bin" },

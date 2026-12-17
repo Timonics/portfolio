@@ -5,6 +5,17 @@ import { ProjectRow } from "@/components/ProjectRow";
 import { PROJECTS } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 
+const PACKAGES = [
+  {
+    name: "@timonics/auth-guard",
+    body: "Adds token checks and permission scopes to a NestJS app with one import, over REST or GraphQL, so each service doesn’t carry its own copy of the same security code.",
+  },
+  {
+    name: "@timonics/rate-limit",
+    body: "Five rate-limiting algorithms for NestJS, Express and plain Node.js, backed by Redis or memory, including a lockout counter that slows down password guessing.",
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -65,23 +76,23 @@ export default function Home() {
 
       <section className="wrap grid gap-6 py-20 lg:grid-cols-12 lg:gap-12 lg:py-32">
         <h2 className="display text-[clamp(3rem,7vw,6.5rem)] lg:col-span-6">Published on npm</h2>
-        <div className="lg:col-span-6">
-          <p className="text-xl sm:text-2xl">
-            <a
-              href="https://www.npmjs.com/package/@timonics/auth-guard"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold underline decoration-danfo decoration-2 underline-offset-8 hover:text-danfo"
-            >
-              @timonics/auth-guard
-            </a>
-          </p>
-          <p className="mt-5 max-w-[36rem] text-lg text-dim">
-            Adds token checks and permission scopes to a NestJS app with one import, over REST or
-            GraphQL. I wrote it so each of my services wouldn’t need its own copy of the same
-            security code.
-          </p>
-        </div>
+        <dl className="space-y-10 lg:col-span-6">
+          {PACKAGES.map(({ name, body }) => (
+            <div key={name}>
+              <dt className="text-xl sm:text-2xl">
+                <a
+                  href={`https://www.npmjs.com/package/${name}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline decoration-danfo decoration-2 underline-offset-8 hover:text-danfo"
+                >
+                  {name}
+                </a>
+              </dt>
+              <dd className="mt-4 max-w-[36rem] text-lg text-dim">{body}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );
