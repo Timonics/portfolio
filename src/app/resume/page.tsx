@@ -1,57 +1,85 @@
-import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-import { Download, ExternalLink } from "lucide-react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CREDENTIALS, JOBS, SKILLS, SUMMARY } from "@/lib/resume";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Resume – Michael Oderinde",
+  title: "Resume",
   description:
-    "Download the resume of Michael Oderinde, a full‑stack engineer specializing in React, Node.js, and scalable web applications.",
-  openGraph: {
-    title: "Michael Oderinde – Resume",
-    description:
-      "Full‑stack engineer with experience building performant, user‑centric web applications. Download my resume.",
-    type: "website",
-    url: "https://michaeloderinde.dev/resume",
-  },
+    "Resume of Michael Oderinde, backend software engineer working with NestJS, TypeScript and PostgreSQL.",
 };
+
+const section = "grid gap-8 border-t border-line py-14 lg:grid-cols-12 lg:gap-12 lg:py-20";
+const heading = "display text-[clamp(2.75rem,5vw,4.5rem)] lg:col-span-4";
 
 export default function ResumePage() {
   return (
-    <Container size="small" className="py-12 md:py-20">
-      <div className="text-center space-y-6">
-        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white text-balance">
-          Resume
-        </h1>
-        <p className="text-white/70 max-w-xl mx-auto text-sm sm:text-base">
-          Download or view my full resume. Last updated: April 2026.
-        </p>
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-          <Button asChild size="lg" variant="default" className="min-h-[44px]">
-            <a href="/resume.pdf" download="Michael_Oderinde_Resume.pdf">
-              <Download className="mr-2 h-4 w-4" />
-              Download PDF
-            </a>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="min-h-[44px]">
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-              <ExternalLink className="mr-2 h-4 w-4" />
-              Open PDF
-            </a>
-          </Button>
+    <div className="wrap">
+      <header className="py-14 lg:py-24">
+        <h1 className="display text-[clamp(4.5rem,18vw,17rem)]">Resume</h1>
+        <p className="mt-8 max-w-[46rem] text-lg sm:text-xl">{SUMMARY}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a href={SITE.resume} download="Michael_Oderinde_CV.pdf" className="action">
+            Download PDF
+          </a>
+          <a
+            href={SITE.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="action-quiet"
+          >
+            Open in browser
+          </a>
         </div>
+      </header>
 
-        {/* PDF preview: aspect-ratio so it scales to the viewport on mobile,
-            capped at 80vh on desktop. */}
-        <div className="mt-8 glass border border-white/10 rounded-2xl overflow-hidden">
-          <iframe
-            src="/resume.pdf#view=FitH"
-            className="w-full aspect-[8.5/11] max-h-[80vh]"
-            title="Resume Preview"
-            loading="lazy"
-          />
+      <section className={section}>
+        <h2 className={heading}>Experience</h2>
+        <div className="space-y-14 lg:col-span-8">
+          {JOBS.map((job) => (
+            <div key={job.company} className="max-w-[46rem]">
+              <h3 className="text-xl font-bold text-danfo sm:text-2xl">{job.title}</h3>
+              <p className="mt-1 font-semibold">{job.company}</p>
+              <p className="text-dim">{job.dates}</p>
+              <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-danfo">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <Link href="/projects" className="action-quiet">
+            See the projects
+          </Link>
         </div>
-      </div>
-    </Container>
+      </section>
+
+      <section className={section}>
+        <h2 className={heading}>Skills</h2>
+        <dl className="lg:col-span-8">
+          {SKILLS.map(([area, tools]) => (
+            <div
+              key={area}
+              className="grid gap-1 border-t border-line py-4 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_1fr]"
+            >
+              <dt className="font-bold">{area}</dt>
+              <dd className="text-dim">{tools}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className={section}>
+        <h2 className={heading}>Education</h2>
+        <dl className="space-y-6 lg:col-span-8">
+          {CREDENTIALS.map(({ name, detail }) => (
+            <div key={name}>
+              <dt className="text-xl font-bold">{name}</dt>
+              <dd className="text-dim">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
   );
 }

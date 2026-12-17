@@ -1,98 +1,50 @@
-import type { Metadata } from "next";
-import { Outfit, Fira_Code, Poppins } from "next/font/google";
-import Navbar from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { GridBackground } from "@/components/layout/GridBackground";
-import { CursorGlow } from "@/components/layout/CursorGlow";
+import type { Metadata, Viewport } from "next";
+import { Big_Shoulders, Hanken_Grotesk } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
+import { SITE } from "@/lib/site";
 import "./globals.css";
-import { FloatingOrbs } from "@/components/layout/FloatingOrbs";
 
-const outfit = Outfit({
+const shoulders = Big_Shoulders({
   subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
+  weight: "900",
+  variable: "--font-shoulders",
 });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
-const firaCode = Fira_Code({
-  subsets: ["latin"],
-  variable: "--font-fira-code",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-poppins",
-  display: "swap",
-});
+const title = `${SITE.name}: ${SITE.role}`;
 
 export const metadata: Metadata = {
-  title: {
-    default: "Michael Oderinde – Full‑stack Engineer",
-    template: "%s | Michael Oderinde",
-  },
-  description:
-    "I build systems that scale with intention. Full‑stack engineer focused on creating robust, performant web applications.",
-  keywords: [
-    "full‑stack developer",
-    "React",
-    "Node.js",
-    "Next.js",
-    "software engineer",
-  ],
-  icons: {
-    icon: "/favicon.png",
-  },
-  authors: [{ name: "Michael Oderinde", url: "https://micksportfolio.vercel.app" }],
-  creator: "Michael Oderinde",
-  metadataBase: new URL("https://micksportfolio.vercel.app"),
+  metadataBase: new URL(SITE.url),
+  title: { default: title, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  authors: [{ name: SITE.name, url: SITE.url }],
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://micksportfolio.vercel.app",
-    siteName: "Michael Oderinde",
-    title: "Michael Oderinde – Full‑stack Engineer",
-    description: "I build systems that scale with intention.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Michael Oderinde Portfolio",
-      },
-    ],
+    siteName: SITE.name,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: title }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Michael Oderinde – Full‑stack Engineer",
-    description: "I build systems that scale with intention.",
-    creator: "@Timonics",
-    images: ["/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#000000" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${outfit.variable} ${firaCode.variable} ${poppins.variable} relative min-h-screen bg-background`}
-      >
-        <GridBackground />
-        <FloatingOrbs />
-        <CursorGlow />
-        <div className="relative z-10 flex min-h-screen flex-col">
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+    <html lang="en" className={`${shoulders.variable} ${hanken.variable}`}>
+      <body className="flex min-h-svh flex-col">
+        <a
+          href="#main"
+          className="sr-only z-30 bg-danfo px-6 py-3 font-bold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

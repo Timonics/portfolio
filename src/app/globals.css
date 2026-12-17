@@ -1,175 +1,171 @@
 @import "tailwindcss";
 
-/* ----- Design Tokens ----- */
+/* Black and danfo yellow: the colours and twin stripe of Lagos's buses. */
 @theme {
-  /* Cosmic Dark Background */
-  --color-background: #0b0c10;
-  --color-surface: rgba(20, 20, 30, 0.5);
+  --color-ink: #000000;
+  --color-panel: #0d0c09;
+  --color-line: #2b2920;
+  --color-paper: #f6f3e8;
+  --color-dim: #aba697;
+  --color-danfo: #ffc60a;
 
-  /* Neon Accents */
-  --color-neon-cyan: #00f0ff;
-  --color-neon-magenta: #ff00ff;
-  --color-neon-lime: #bfff00;
-  --color-neon-violet: #8a2be2;
-  --color-neon-orange: #ff6600;
-
-  /* Text */
-  --color-foreground: #ffffff;
-  --color-muted: rgba(255, 255, 255, 0.65);
-  --color-dim: rgba(255, 255, 255, 0.4);
-
-  /* Borders & Glass */
-  --color-border-green: oklch(72.3% 0.219 149.579);
-  --color-border-light: rgba(255, 255, 255, 0.08);
-  --color-border-glow: rgba(0, 240, 255, 0.4);
-  --color-glass: rgba(255, 255, 255, 0.03);
-
-  /* Shadows (glow effects) */
-  --shadow-cyan-glow: 0 0 30px -5px rgba(0, 240, 255, 0.5);
-  --shadow-magenta-glow: 0 0 30px -5px rgba(255, 0, 255, 0.5);
-  --shadow-lime-glow: 0 0 30px -5px rgba(191, 255, 0, 0.4);
-  --shadow-card:
-    0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 240, 255, 0.1);
-
-  /* Animations */
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
-  --animate-shimmer: shimmer 2s infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-20px) rotate(2deg);
-    }
-  }
-  @keyframes pulseGlow {
-    0%,
-    100% {
-      box-shadow: 0 0 20px -5px var(--color-neon-cyan);
-    }
-    50% {
-      box-shadow: 0 0 40px 0px var(--color-neon-cyan);
-    }
-  }
-  @keyframes shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-    100% {
-      background-position: 200% 0;
-    }
-  }
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-shoulders), "Arial Narrow", sans-serif;
 }
 
-/* ----- Base Styles ----- */
-* {
-  border-color: var(--color-border-light);
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Apply fonts directly using the CSS variables from Next.js */
-body {
-  font-family: var(--font-outfit), system-ui, sans-serif;
+::selection {
+  background: var(--color-danfo);
+  color: var(--color-ink);
 }
 
-button,
-a {
-  font-family: var(--font-poppins), sans-serif;
+:focus-visible {
+  outline: 3px solid var(--color-danfo);
+  outline-offset: 4px;
 }
 
-code,
-pre,
-kbd,
-samp,
-.font-mono {
-  font-family: var(--font-fira-code), monospace;
+.on-danfo :focus-visible {
+  outline-color: var(--color-ink);
 }
 
-/* Custom scrollbar (warm theme) */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #1a1215; /* deep warm charcoal */
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #f43f5e, #f59e0b);
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #f43f5e, #fb923c); /* rose → amber */
+@utility wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
-/* ----- Custom Utilities ----- */
-.pops {
-  font-family: var(--font-poppins), sans-serif;
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
-.glass {
-  background: rgba(30, 20, 20, 0.4); /* subtle warm base instead of cool grey */
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(244, 63, 94, 0.15); /* soft rose border */
-  border-radius: 1.5rem;
-  box-shadow: 
-    0 20px 40px -15px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(244, 63, 94, 0.05) inset; /* inner glow for depth */
+@utility action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  font-weight: 700;
+  background: var(--color-danfo);
+  color: var(--color-ink);
+  transition: background-color 150ms;
+  &:hover {
+    background: var(--color-paper);
+  }
 }
 
-.glass-neon {
-  background: rgba(20, 20, 30, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 240, 255, 0.3);
-  border-radius: 1.5rem;
-  box-shadow: 0 0 30px -10px rgba(0, 240, 255, 0.2);
+@utility action-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-danfo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+  transition: color 150ms;
+  &:hover {
+    color: var(--color-danfo);
+  }
 }
 
-.text-gradient-cyan {
-  background: linear-gradient(135deg, #00f0ff 0%, #8a2be2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-gradient-magenta {
-  background: linear-gradient(135deg, #ff00ff 0%, #ff6600 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-gradient-lime {
-  background: linear-gradient(135deg, #bfff00 0%, #00f0ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.shimmer {
+/* The danfo's twin stripe. */
+@utility stripes {
+  height: 1.5rem;
   background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
+    var(--stripe, var(--color-danfo)) 0 34%,
+    transparent 34% 66%,
+    var(--stripe, var(--color-danfo)) 66%
   );
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
 }
 
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(rgba(0, 240, 255, 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.10) 1px, transparent 1px);
-  background-size: 60px 60px;
+/* Portrait printed in ink on yellow. */
+.portrait {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-danfo);
+}
+.portrait img {
+  filter: grayscale(1) contrast(1.25) brightness(1.18);
+  mix-blend-mode: multiply;
+}
+
+/* Diagrams */
+.diagram text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--color-paper);
+}
+.diagram .sub {
+  font-weight: 400;
+  fill: var(--color-dim);
+}
+.diagram .ink {
+  fill: var(--color-ink);
+}
+.diagram .box {
+  fill: var(--color-ink);
+  stroke: #5a5545;
+  stroke-width: 1.5;
+}
+.diagram .hot {
+  fill: var(--color-danfo);
+}
+.diagram .wire {
+  fill: none;
+  stroke: #5a5545;
+  stroke-width: 1.5;
+}
+.diagram .pulse {
+  fill: none;
+  stroke: var(--color-danfo);
+  stroke-width: 3;
+  stroke-dasharray: 12 88;
+  stroke-dashoffset: 12;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diagram .pulse {
+    opacity: 1;
+    animation: travel 3.2s linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .drive-in {
+    animation: drive-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes travel {
+  to {
+    stroke-dashoffset: -88;
+  }
+}
+@keyframes drive-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }

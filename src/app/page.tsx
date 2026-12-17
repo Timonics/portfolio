@@ -1,21 +1,88 @@
-import ContactPreview from "@/components/sections/landing/ContactPreview";
-import Hero from "@/components/sections/landing/Hero";
-import MyHubPreview from "@/components/sections/landing/MyHubPreview";
-import ProjectsPreview from "@/components/sections/landing/ProjectPreview";
-import TechStackShowcase from "@/components/sections/landing/TechStackShowcase";
-import HeroVignettes from "@/components/vignettes/hero-vignette";
+import Image from "next/image";
+import Link from "next/link";
+import portrait from "@/assets/jpg/portrait.jpg";
+import { ProjectRow } from "@/components/ProjectRow";
+import { PROJECTS } from "@/lib/projects";
+import { SITE } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
-      <HeroVignettes />
-      <Hero />
-      <MyHubPreview />
-      <section className="py-10">
-        <ProjectsPreview />
+      <section className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1fr_minmax(0,36vw)]">
+        <div className="flex flex-col justify-between gap-8 px-[clamp(1.25rem,4vw,4rem)] pt-8 pb-10 lg:pt-12 lg:pb-14">
+          <h1 className="display text-[23.2vw] lg:text-[min(15.2vw,38svh)]">
+            <span className="drive-in block">Michael</span>
+            <span className="drive-in block text-danfo [animation-delay:120ms]">Oderinde</span>
+          </h1>
+          <div>
+            <p className="max-w-[36rem] text-xl leading-snug font-medium text-balance sm:text-2xl">
+              I build the parts of software that can’t be wrong: who gets in, where the money went,
+              and who owns the data.
+            </p>
+            <p className="mt-3 text-dim">{SITE.role}. Lagos, Nigeria, and open to remote.</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <Link href="/projects" className="action">
+                See the work
+              </Link>
+              <Link href="/resume" className="action-quiet">
+                Read my resume
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="portrait aspect-square sm:aspect-[16/10] lg:aspect-auto">
+          <div className="absolute -inset-x-px -top-px bottom-18 overflow-hidden">
+            <Image
+              src={portrait}
+              alt="Michael Oderinde in a navy blazer and open-collared shirt"
+              fill
+              priority
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="object-cover object-[52%_30%]"
+            />
+          </div>
+          <div
+            className="stripes absolute inset-x-0 bottom-6 [--stripe:var(--color-ink)]"
+            aria-hidden="true"
+          />
+        </div>
       </section>
-      <TechStackShowcase />
-      <ContactPreview />
+
+      <section className="wrap pt-20 lg:pt-32">
+        <h2 className="max-w-[46rem] pb-12 text-2xl leading-snug font-medium sm:text-3xl lg:pb-20">
+          Cerberus signs people in. Calliope stores the writing, and Editorial Quality drafts it.
+          Charon keeps track of the money.
+        </h2>
+        {PROJECTS.slice(0, 4).map((project) => (
+          <ProjectRow key={project.slug} project={project} />
+        ))}
+        <div className="border-t border-line py-12">
+          <Link href="/projects" className="action-quiet text-xl">
+            See client and product work too
+          </Link>
+        </div>
+      </section>
+
+      <section className="wrap grid gap-6 py-20 lg:grid-cols-12 lg:gap-12 lg:py-32">
+        <h2 className="display text-[clamp(3rem,7vw,6.5rem)] lg:col-span-6">Published on npm</h2>
+        <div className="lg:col-span-6">
+          <p className="text-xl sm:text-2xl">
+            <a
+              href="https://www.npmjs.com/package/@timonics/auth-guard"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold underline decoration-danfo decoration-2 underline-offset-8 hover:text-danfo"
+            >
+              @timonics/auth-guard
+            </a>
+          </p>
+          <p className="mt-5 max-w-[36rem] text-lg text-dim">
+            Adds token checks and permission scopes to a NestJS app with one import, over REST or
+            GraphQL. I wrote it so each of my services wouldn’t need its own copy of the same
+            security code.
+          </p>
+        </div>
+      </section>
     </>
   );
 }

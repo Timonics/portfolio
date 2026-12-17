@@ -1,57 +1,131 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container } from "@/components/ui/Container";
-import { PROJECTS } from "@/lib/projectsData";
-import CTA from "../_components/CTA";
-import Design from "../_components/Design";
-import Hero from "../_components/Hero";
-import Implementation from "../_components/Implementation";
-import NextSteps from "../_components/NextSteps";
-import ProblemStatement from "../_components/ProblemStatement";
-import Research from "../_components/Research";
+import { Diagram } from "@/components/Diagram";
+import { getProject, PROJECTS } from "@/lib/projects";
 
-interface CaseStudyPageProps {
+interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: CaseStudyPageProps) {
-  const { slug } = await params;
-  const project = PROJECTS.find((p) => p.name === slug);
+export const dynamicParams = false;
 
-  if (!project) {
-    return {
-      title: "Case Study Not Found",
-      description: "The requested case study could not be found.",
-    };
-  }
-
-  return {
-    title: `${project.title} – Case Study | Michael Oderinde`,
-    description: `Deep dive into ${project.title}: ${project.subtitle}. Learn about the problem, approach, architecture, and results.`,
-  };
+export function generateStaticParams() {
+  return PROJECTS.map(({ slug }) => ({ slug }));
 }
 
-export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
-  const { slug } = await params;
-  const project = PROJECTS.find((p) => p.name === slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getProject((await params).slug);
+  if (!project) return {};
+  return { title: `${project.name} case study`, description: project.summary };
+}
 
-  if (!project || !project.caseStudy) {
-    notFound();
-  }
+const heading = "display text-[clamp(2.75rem,5vw,4.5rem)] lg:col-span-4";
+const section = "grid gap-8 border-t border-line py-14 lg:grid-cols-12 lg:gap-12 lg:py-24";
 
-  const { caseStudy } = project;
+export default async function CaseStudyPage({ params }: Props) {
+  const project = getProject((await params).slug);
+  if (!project) notFound();
+
+  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
   return (
-    <main className="py-20">
-      <Container size="small" className=" flex flex-col gap-15">
-        <Hero project={project} />
-        <CTA liveUrl={project.live} repoUrl={project.repo} />
-        <ProblemStatement data={caseStudy.problemStatement} />
-        {/* <Research data={caseStudy.researchPlanning} /> */}
-        <Implementation data={caseStudy.engineering} />
-        <Design data={caseStudy.designUX} />
-        <NextSteps data={caseStudy.nextSteps} />
-        <CTA liveUrl={project.live} repoUrl={project.repo} />
-      </Container>
-    </main>
+    <article>
+      <header className="wrap pt-12 pb-14 lg:pt-20 lg:pb-20">
+        <h1 className="display text-[clamp(4.5rem,20vw,20rem)] text-danfo">{project.name}</h1>
+        <p className="mt-[max(2rem,4.5vw)] max-w-[44rem] text-2xl leading-snug font-medium sm:text-3xl">
+          {project.summary}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          {project.live && (
+            <a href={project.live} target="_blank" rel="noopener noreferrer" className="action">
+              Visit the live site
+            </a>
+          )}
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={project.live ? "action-quiet" : "action"}
+          >
+            Read the code
+          </a>
+        </div>
+      </header>
+
+      <div className="bg-panel">
+        <div className="wrap grid items-center gap-10 py-10 lg:grid-cols-12 lg:gap-16 lg:py-16">
+          <Diagram id={project.slug} alt={project.diagramAlt} className="lg:col-span-8" />
+          <dl className="grid gap-6 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
+            {[
+              ["My role", project.role],
+              ["Status", project.status],
+              ["Built with", project.stack.join(", ")],
+            ].map(([term, detail]) => (
+              <div key={term}>
+                <dt className="text-dim">{term}</dt>
+                <dd className="font-semibold">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div className="wrap">
+        <section className={`${section} border-t-0`}>
+          <h2 className={heading}>The problem</h2>
+          <div className="max-w-[42rem] space-y-5 text-lg sm:text-xl lg:col-span-8">
+            {project.problem.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <section className={section}>
+          <h2 className={heading}>What I decided</h2>
+          <div className="space-y-12 lg:col-span-8">
+            {project.decisions.map(({ title, body }) => (
+              <div key={title} className="max-w-[42rem]">
+                <h3 className="text-xl leading-snug font-bold text-danfo sm:text-2xl">{title}</h3>
+                <p className="mt-3 text-lg">{body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={section}>
+          <h2 className={heading}>In the repo</h2>
+          <dl className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
+            {project.evidence.map(({ figure, label }) => (
+              <div key={label} className="flex flex-col-reverse justify-end gap-3">
+                <dt className="text-dim">{label}</dt>
+                <dd className="display text-7xl">{figure}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className={section}>
+          <h2 className={heading}>Still open</h2>
+          <ul className="max-w-[42rem] space-y-4 text-lg lg:col-span-8">
+            {project.open.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <Link
+        href={`/projects/${next.slug}/case-study`}
+        className="group block border-t border-line hover:bg-panel"
+      >
+        <div className="wrap py-14 lg:py-20">
+          <p className="text-dim">Next project</p>
+          <p className="display mt-3 text-[clamp(3.5rem,11vw,10rem)] group-hover:text-danfo">
+            {next.name}
+          </p>
+        </div>
+      </Link>
+    </article>
   );
 }
