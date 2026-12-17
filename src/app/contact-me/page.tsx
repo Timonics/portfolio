@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const CHANNELS = [
   { name: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
   { name: "Phone", value: SITE.phone.label, href: SITE.phone.href },
-  { name: "LinkedIn", value: "michael-oderinde", href: SITE.linkedin },
+  { name: "LinkedIn", value: "michael-oderinde-3a02691b7", href: SITE.linkedin },
   { name: "GitHub", value: "Timonics", href: SITE.github },
 ];
 

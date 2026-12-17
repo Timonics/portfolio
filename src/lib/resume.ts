@@ -1,6 +1,6 @@
 // Mirrors public/resume.pdf. Update both together.
 export const SUMMARY =
-  "Backend engineer with 2+ years building NestJS and TypeScript systems, in a production role, for freelance clients and in my own deployed projects. Strongest at secure API design, payments with verified webhooks, event-driven backends on PostgreSQL and Redis, and pipelines that block a release until tests and security scans pass.";
+  "Backend engineer building Node.js and TypeScript APIs since late 2024, and NestJS services since mid-2025: in a production role, for freelance clients and in my own deployed projects. Strongest at secure API design, payments with verified webhooks, event-driven backends on PostgreSQL and Redis, and pipelines that block a release until tests and security scans pass.";
 
 export interface Job {
   title: string;
