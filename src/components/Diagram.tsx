@@ -237,7 +237,7 @@ export function SystemMap() {
       <text x="200" y="132" textAnchor="middle" className="sub">
         auth-guard
       </text>
-      <Box x={120} y={8} w={160} h={56} label="Cerberus" sub="identity" hot />
+      <Box x={120} y={8} w={160} h={56} label="Cerberus" sub="identity, rate-limit" hot />
       <Box x={4} y={140} w={186} h={56} label="Editorial Quality" sub="writes drafts" />
       <Box x={210} y={140} w={186} h={56} label="Calliope" sub="stores content" />
       <Box x={4} y={272} w={186} h={56} label="Charon" sub="payments, joins next" dashed />

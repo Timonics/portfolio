@@ -12,7 +12,7 @@ const PACKAGES = [
   },
   {
     name: "@timonics/rate-limit",
-    body: "Five rate-limiting algorithms for NestJS, Express and plain Node.js, backed by Redis or memory, including a lockout counter that slows down password guessing.",
+    body: "Five rate-limiting algorithms for NestJS, Express and plain Node.js, backed by Redis or memory. Cerberus uses it to slow down password guessing per IP and per account.",
   },
 ];
 

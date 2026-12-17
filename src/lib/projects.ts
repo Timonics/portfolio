@@ -346,7 +346,7 @@ export const GROUPS: Group[] = [
     links: [
       { name: "WideAngle", note: "Server-rendered publication on Next.js that reads from Calliope", href: "https://github.com/Timonics/wideangle" },
       { name: "@timonics/auth-guard", note: "Token and scope checks for NestJS, used by Calliope and Editorial Quality", href: "https://www.npmjs.com/package/@timonics/auth-guard" },
-      { name: "@timonics/rate-limit", note: "Five rate-limiting algorithms over Redis or memory", href: "https://www.npmjs.com/package/@timonics/rate-limit" },
+      { name: "@timonics/rate-limit", note: "Five rate-limiting algorithms over Redis or memory, used by Cerberus", href: "https://www.npmjs.com/package/@timonics/rate-limit" },
     ],
   },
   {
