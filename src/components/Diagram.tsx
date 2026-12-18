@@ -40,7 +40,7 @@ function Box({ x, y, w, h = 44, label, sub, hot, dashed }: BoxProps) {
 function Wire({ d, delay = 0, live = true }: { d: string; delay?: number; live?: boolean }) {
   return (
     <>
-      <path d={d} className="wire" />
+      <path d={d} pathLength={100} className="wire" />
       {live && (
         <path
           d={d}
